@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Job Form Autofill</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Job Autofill</h1>
+      <p class="hint">
+        Fill your profile once. Any Greenhouse or Workday question you answer will
+        be saved and reused later.
+      </p>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="profile">Profile</button>
+        <button class="tab" data-tab="answers">Saved Answers</button>
+      </div>
+
+      <!-- Profile tab -->
+      <section id="profile" class="tab-panel active">
+        <label>First Name<input type="text" id="firstName" /></label>
+        <label>Last Name<input type="text" id="lastName" /></label>
+        <label>Email<input type="email" id="email" /></label>
+        <label>Phone<input type="tel" id="phone" /></label>
+        <label>LinkedIn<input type="url" id="linkedin" /></label>
+        <label>Website<input type="url" id="website" /></label>
+        <label>Skills<input type="text" id="skills" placeholder="Java, Python, AWS, etc." /></label>
+
+        <div class="actions">
+          <button id="save" class="primary">Save Profile</button>
+          <button id="autofill" class="secondary">Autofill This Page</button>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+
+      <!-- Saved Answers tab -->
+      <section id="answers" class="tab-panel">
+        <p class="hint">
+          Custom questions you've answered are saved here. Edit or delete them
+          anytime.
+        </p>
+        <div id="answersList"></div>
+      </section>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
